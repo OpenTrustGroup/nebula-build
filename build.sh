@@ -203,9 +203,15 @@ make_images() {
 import os, sys
 sys.path.insert(0, os.path.join(sys.argv[1], 'build', 'gn'))
 import buildroot_initialize as b
+import inspect
 copy_packages = b.copy_packages
 b.copy_packages = lambda n, h, p, z: copy_packages(n, h, p, z) if z == 'venus-hee' else None
-b.buildroot_initialize(*sys.argv[1:4])
+# (a tree whose buildroot_initialize takes the projects to export, as
+# NORA-dev's build does, is told venus-hee alone; the others export both)
+if 'zircon_projects' in inspect.signature(b.buildroot_initialize).parameters:
+    b.buildroot_initialize(*sys.argv[1:4], ['venus-hee'])
+else:
+    b.buildroot_initialize(*sys.argv[1:4])
 PY
   rm -rf "${PKG}/garnet" && mkdir -p "${PKG}" && cp -r "${P}/garnet" "${PKG}/" || return 1
   for p in "${PRODUCTS[@]}"; do
