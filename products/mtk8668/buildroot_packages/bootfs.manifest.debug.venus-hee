@@ -1,4 +1,5 @@
 {core}bin/cat=out/build-zircon/build-venus-hee/system/uapp/toolkit.cat/toolkit.cat.elf.strip
+{core}bin/coldboot=out/build-zircon/build-venus-hee/system/uapp/coldboot/coldboot.elf.strip
 {core}bin/crashlogger=out/build-zircon/build-venus-hee/system/core/crashlogger/crashlogger.elf.strip
 {core}bin/devhost=out/build-zircon/build-venus-hee/system/core/devmgr.host/devmgr.host.elf.strip
 {core}bin/devmgr=out/build-zircon/build-venus-hee/system/core/devmgr/devmgr.elf.strip
@@ -14,7 +15,6 @@
 {core}bin/mount=out/build-zircon/build-venus-hee/system/uapp/fs-mount/fs-mount.elf.strip
 {core}bin/umount=out/build-zircon/build-venus-hee/system/uapp/fs-umount/fs-umount.elf.strip
 {core}bin/fsck=out/build-zircon/build-venus-hee/system/uapp/fs-fsck/fs-fsck.elf.strip
-{core}bin/iochk=out/build-zircon/build-venus-hee/system/uapp/iochk/iochk.elf.strip
 {core}bin/netsvc=out/build-zircon/build-venus-hee/system/core/netsvc/netsvc.elf.strip
 {core}bin/ps=out/build-zircon/build-venus-hee/system/uapp/psutils.ps/psutils.ps.elf.strip
 {core}bin/sh=out/build-zircon/build-venus-hee/third_party/uapp/dash/dash.elf.strip
@@ -23,7 +23,6 @@
 {core}bin/top=out/build-zircon/build-venus-hee/system/uapp/psutils.top/psutils.top.elf.strip
 {core}bin/vmaps=out/build-zircon/build-venus-hee/system/uapp/psutils.vmaps/psutils.vmaps.elf.strip
 {core}bin/vmos=out/build-zircon/build-venus-hee/system/uapp/psutils.vmos/psutils.vmos.elf.strip
-{core}bin/kilo=out/build-zircon/build-venus-hee/third_party/uapp/kilo/kilo.elf.strip
 {core}driver/builtin.so=out/build-zircon/build-venus-hee/system/dev/misc/builtin/libbuiltin.so.strip
 {core}driver/console.so=out/build-zircon/build-venus-hee/system/dev/misc/console/libconsole.so.strip
 {core}driver/cpufreq.so=out/build-zircon/build-venus-hee/system/dev/misc/cpufreq/libcpufreq.so.strip
@@ -48,6 +47,3 @@
 {libs}lib/libtrace-engine.so=out/build-zircon/build-venus-hee/system/ulib/trace-engine/libtrace-engine.so.strip
 {misc}bin/driverctl=out/build-zircon/build-venus-hee/system/uapp/driverctl/driverctl.elf.strip
 {test}lib/libunittest.so=out/build-zircon/build-venus-hee/system/ulib/unittest/libunittest.so.strip
-{test}test/sys/hypervisor-test=out/build-zircon/build-venus-hee/system/utest/hypervisor/hypervisor.elf.strip
-{test}test/storage/storage-unittest=out/build-zircon/build-venus-hee/trusty/app/storage-unittest/storage-unittest.elf.strip
-{test}test/fs/fs-bench-test=out/build-zircon/build-venus-hee/system/utest/fs-bench/fs-bench.elf.strip
