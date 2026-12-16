@@ -7,7 +7,6 @@
         "garnet/packages/nebula/prod/nbl_hypervisor",
         "garnet/packages/nebula/prod/nbl_trace",
         "garnet/packages/nebula/prod/drivers",
-        "garnet/packages/nebula/prod/filesystems",
-        "garnet/packages/benchmarks/zircon"
+        "garnet/packages/nebula/prod/filesystems"
     ]
 }
