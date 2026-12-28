@@ -91,3 +91,4 @@ makes.
 | `build.sh` | the build |
 | `lib/product-packages.py` | resolves a product's package set into one package file |
 | `products/default`, `products/mtk8668` | MT8668's product |
+<!-- Test only (e2e test 2, patch set 2): checks the Sumeru outbound pipeline; this PR will be closed without merging. -->
