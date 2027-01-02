@@ -1,0 +1,6 @@
+{
+    "imports": [
+        "garnet/packages/nora_ci",
+        "garnet/packages/nora_mt8668"
+    ]
+}

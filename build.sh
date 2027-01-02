@@ -186,10 +186,11 @@ for p in venus-hee; do
   echo "building ${p}"
   build_garnet() {
     venus_set "$1" "out/nebula-build/packages/$1" || return 1
-    fx build || return 1
+    # (the tree's fx by its path: a tree jiri did not check out has none on PATH)
+    scripts/fx build || return 1
     # export-buildroot copies the kernel command lines; the full package set
     # builds them by way of build/packages/bootfs
-    fx build build/gn:cmdline build/gn:cmdline.rel || return 1
+    scripts/fx build build/gn:cmdline build/gn:cmdline.rel || return 1
   }
   build_garnet "${p}" > "${WORK}/${p}.log" 2>&1 || fail "building ${p} failed; see ${WORK}/${p}.log"
 done
