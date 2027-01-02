@@ -1,0 +1,61 @@
+genrule(
+    name = "linux-rootfs",
+    srcs = [
+        ":gen_init_cpio_x64",
+        ":generate-cpio-rootfs",
+        # generate-cpio-rootfs declares only its file list, but this rule
+        # packs the files it writes from these trees: list them, so that a
+        # change to their content, not only to the list, rebuilds the image.
+        "@gen_rootfs//:all",
+        "@busybox//:all",
+        "@ree//rprocd",
+        "@ree//nblruncmd",
+        "@ree//gzfs_fuse:gzfs_d",
+        "@ree//:dropbear",
+        "@ree//:socat",
+        "@ree//:iperf3",
+        "@gcc//:libstdc++.so",
+        "@scripts//:guest_test_inittab",
+        "@scripts//:guest_test_console",
+        "@scripts//:guest_test_mount",
+        "@scripts//:guest_test_rdinit",
+    ],
+    outs = ["rootfs/filesystem.cpio.gz"],
+    cmd = """
+    export PATH=$${PATH}:$$(dirname $$(realpath $(location :gen_init_cpio_x64)))
+    export ROOTFS_BUILDROOT=$$(dirname $$(realpath $(location :generate-cpio-rootfs)))
+    export SSH_OUT=($(locations @ree//:dropbear))
+    export SOCAT_OUT=($(locations @ree//:socat))
+    export IPERF_OUT=($(locations @ree//:iperf3))
+
+    mkdir -p $(@D)
+    ln -sf $${ROOTFS_BUILDROOT}/* $(@D)/
+
+    cat $(@D)/filelist-final.txt > $(@D)/filelist.tmp
+    cat >> $(@D)/filelist.tmp << EOF
+file /bin/rprocd $$(realpath $(location @ree//rprocd:rprocd)) 755 0 0
+file /bin/nblruncmd $$(realpath $(location @ree//nblruncmd:nblruncmd)) 755 0 0
+file /bin/gzfs_d $$(realpath $(location @ree//gzfs_fuse:gzfs_d)) 755 0 0
+dir /data 755 0 0
+file /data/nblruncmd $$(realpath $(location @ree//nblruncmd:nblruncmd)) 755 0 0
+file /lib/$$(basename $$(realpath $(location @gcc//:libstdc++.so))) $$(realpath $(location @gcc//:libstdc++.so)) 755 0 0
+file /bin/dropbear $$(realpath $${SSH_OUT})/sbin/dropbear 755 0 0
+file /bin/scp $$(realpath $${SSH_OUT})/bin/scp 755 0 0
+file /bin/socat $$(realpath $${SOCAT_OUT})/socat 755 0 0
+file /bin/iperf3 $$(realpath $${IPERF_OUT})/bin/iperf3 755 0 0
+file /lib/libiperf.so.0.0.0 $$(realpath $${IPERF_OUT})/lib/libiperf.so.0.0.0 755 0 0
+slink /lib/libiperf.so.0 /lib/libiperf.so.0.0.0 755 0 0
+slink /lib/libiperf.so /lib/libiperf.so.0.0.0 755 0 0
+dir /test_utils 755 0 0
+file /etc/inittab.guest_test $$(realpath $(location @scripts//:guest_test_inittab)) 644 0 0
+file /bin/guest_test_console $$(realpath $(location @scripts//:guest_test_console)) 755 0 0
+file /bin/mount_test_utils $$(realpath $(location @scripts//:guest_test_mount)) 755 0 0
+file /bin/guest_test_rdinit $$(realpath $(location @scripts//:guest_test_rdinit)) 755 0 0
+EOF
+
+    pushd $(@D) > /dev/null
+    gen_init_cpio filelist.tmp | gzip > filesystem.cpio.gz
+    popd > /dev/null
+    """,
+    local = True,
+)

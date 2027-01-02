@@ -1,0 +1,16 @@
+{
+    "imports": [
+        "garnet/packages/nora",
+        "garnet/packages/otg/prod/guest_runner",
+        "garnet/packages/otg/experimental/linux_guest",
+        "garnet/packages/otg/experimental/zircon_guest",
+        "garnet/packages/otg/tests/guest_virtualization",
+        "garnet/packages/otg/tests/vmm",
+        "garnet/packages/otg/config/modern_rust_crates",
+        "garnet/packages/otg/config/zenoh_crates",
+        "garnet/packages/otg/config/virtio_devices",
+        "garnet/packages/otg/config/guest_ci",
+        "garnet/packages/tests/guest",
+        "garnet/packages/tests/littlefs"
+    ]
+}

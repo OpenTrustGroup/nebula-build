@@ -166,7 +166,10 @@ python2 "${HERE}/lib/product-packages.py" --root "${P}" --package garnet/package
 # own package lists; the same args.gn and .config otherwise.
 venus_set() {  # project package-file
   local p=$1 d="out/$1/arm64"
-  mkdir -p "$d"; rm -rf out/arm64; ln -s "${NEBULA}/$d" out/arm64
+  # From an empty directory: an output the build no longer makes (a binary
+  # since replaced by a prebuilt, its exe.unstripped/ copy left behind)
+  # fails finalize_manifests' check that a binary matches its debug file.
+  rm -rf "$d" out/arm64; mkdir -p "$d"; ln -s "${NEBULA}/$d" out/arm64
   {
     echo 'target_cpu = "arm64"'
     echo "zircon_project = \"$p\""
@@ -183,10 +186,11 @@ for p in venus-hee; do
   echo "building ${p}"
   build_garnet() {
     venus_set "$1" "out/nebula-build/packages/$1" || return 1
-    fx build || return 1
+    # (the tree's fx by its path: a tree jiri did not check out has none on PATH)
+    scripts/fx build || return 1
     # export-buildroot copies the kernel command lines; the full package set
     # builds them by way of build/packages/bootfs
-    fx build build/gn:cmdline build/gn:cmdline.rel || return 1
+    scripts/fx build build/gn:cmdline build/gn:cmdline.rel || return 1
   }
   build_garnet "${p}" > "${WORK}/${p}.log" 2>&1 || fail "building ${p} failed; see ${WORK}/${p}.log"
 done

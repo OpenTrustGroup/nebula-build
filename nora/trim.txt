@@ -1,0 +1,4 @@
+# Packages NORA leaves out of the package set: trim-packages.py removes them
+# from every package file, and their entries from the boot-time app lists.
+# QEMU has no UFS.
+ufsinfo
