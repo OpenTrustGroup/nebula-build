@@ -1,0 +1,6 @@
+# Copyright 2020 The GoldenRiver Authors. All rights reserved.
+
+toolchain_type(
+    name = "toolchain",
+    visibility = ["//visibility:public"],
+)
