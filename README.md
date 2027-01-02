@@ -91,5 +91,6 @@ makes.
 | path | what |
 | --- | --- |
 | `build.sh` | the build |
+| `nora/`, `vendor/otg/` | NORA's files for a QEMU build, from `NORA-v2.1.2`, unchanged but for copyright headers added where there were none; `nora/qemu/bazel/grpc_extra_deps.bzl` is gRPC's, Apache-2.0 (its `LICENSE`, `NOTICE`) |
 | `lib/product-packages.py` | resolves a product's package set into one package file |
 | `products/default`, `products/mtk8668` | MT8668's product |
