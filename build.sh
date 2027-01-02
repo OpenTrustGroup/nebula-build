@@ -166,7 +166,10 @@ python2 "${HERE}/lib/product-packages.py" --root "${P}" --package garnet/package
 # own package lists; the same args.gn and .config otherwise.
 venus_set() {  # project package-file
   local p=$1 d="out/$1/arm64"
-  mkdir -p "$d"; rm -rf out/arm64; ln -s "${NEBULA}/$d" out/arm64
+  # From an empty directory: an output the build no longer makes (a binary
+  # since replaced by a prebuilt, its exe.unstripped/ copy left behind)
+  # fails finalize_manifests' check that a binary matches its debug file.
+  rm -rf "$d" out/arm64; mkdir -p "$d"; ln -s "${NEBULA}/$d" out/arm64
   {
     echo 'target_cpu = "arm64"'
     echo "zircon_project = \"$p\""

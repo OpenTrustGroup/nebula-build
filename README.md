@@ -75,9 +75,11 @@ makes.
 2. The products' package set: `garnet/packages` with every product over it,
    resolved into one package file, so that only what the image is made of is
    built.
-3. garnet for venus-hee (`fx build`), the buildroot (what `fx
-   export-buildroot` makes, of venus-hee alone), the products over its package
-   lists, and the product's images (`buildroot_gen_product.py`).
+3. garnet for venus-hee (`fx build`, in an emptied `out/venus-hee/arm64`:
+   an output an earlier build left fails its manifests' checks), the
+   buildroot (what `fx export-buildroot` makes, of venus-hee alone), the
+   products over its package lists, and the product's images
+   (`buildroot_gen_product.py`).
 4. The gz kit's `build-gz.sh --project <bsp-project> --no-ddk` on a copy of
    the kit with the images in `nebula/prebuilt-images-<IC>/`; the board the
    image claims (its PLID) is the kit's.
